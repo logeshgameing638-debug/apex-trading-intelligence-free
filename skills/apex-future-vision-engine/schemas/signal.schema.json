@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apex-future-vision-engine/signal.schema.json",
+  "title": "Confirmed Market Structure Signal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_type", "symbol", "timeframe", "pivot_time", "confirmed_at", "state", "source_candle_ids"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {"enum": ["BOS", "CHOCH", "MSS", "FVG", "IFVG", "LIQUIDITY_SWEEP", "ORDER_BLOCK", "PATTERN"]},
+    "symbol": {"type": "string"},
+    "timeframe": {"type": "string"},
+    "pivot_time": {"type": "string", "format": "date-time"},
+    "confirmed_at": {"type": "string", "format": "date-time"},
+    "state": {"enum": ["FORMING", "CONFIRMED", "FAILED", "INVALIDATED"]},
+    "low": {"type": ["number", "null"]},
+    "high": {"type": ["number", "null"]},
+    "source_candle_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "calculation_version": {"type": "string"}
+  }
+}
