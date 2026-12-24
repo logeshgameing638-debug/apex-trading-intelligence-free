@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apex-future-vision-engine/scenario.schema.json",
+  "title": "APEX Future Scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["instrument", "timeframe", "data_status", "as_of", "direction", "conditions", "invalidation", "evidence_score"],
+  "properties": {
+    "instrument": {"type": "string", "minLength": 1},
+    "venue": {"type": ["string", "null"]},
+    "timeframe": {"type": "string"},
+    "data_status": {"enum": ["LIVE", "DELAYED", "HISTORICAL", "SIMULATED", "UNAVAILABLE"]},
+    "data_source": {"type": ["string", "null"]},
+    "as_of": {"type": "string", "format": "date-time"},
+    "direction": {"enum": ["BULLISH", "BEARISH", "NEUTRAL"]},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "targets": {"type": "array", "items": {"type": "number"}},
+    "invalidation": {"type": ["number", "string", "null"]},
+    "evidence_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "score_is_probability": {"const": false}
+  }
+}
