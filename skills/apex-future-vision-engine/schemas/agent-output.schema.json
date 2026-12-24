@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/apex-future-vision-engine/agent-output.schema.json",
+  "title": "APEX Agent Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent", "status", "observations", "limitations"],
+  "properties": {
+    "agent": {"type": "string"},
+    "status": {"enum": ["SUCCESS", "PARTIAL", "UNAVAILABLE", "ERROR"]},
+    "observations": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "confidence_notes": {"type": "string"}
+  }
+}
